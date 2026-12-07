@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeffrey A. Stanley, MBA — Executive Operations, Chief of Staff &amp; Transformation Portfolio</title>
+<style>
+  :root {
+    --navy: #0f233f;
+    --navy-mid: #1b365d;
+    --gold: #b45309;
+    --gold-soft: #fef3c7;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* Executive Hero */
+  .hero {
+    background: linear-gradient(135deg, #0b192e 0%, #1b365d 70%, #244775 100%);
+    color: #fff;
+    padding: 58px 24px 48px;
+    border-bottom: 4px solid #c28e3a;
+  }
+  .hero-kicker {
+    display: inline-block;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #fcd34d; margin-bottom: 10px;
+  }
+  .hero h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .hero-sub { font-size: 1.15rem; color: #dbeafe; font-weight: 500; margin-bottom: 16px; }
+  .hero-desc { max-width: 760px; color: #e2e8f0; font-size: 1.01rem; margin-bottom: 24px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+    text-decoration: none; cursor: pointer; border: none; transition: all 0.15s ease;
+  }
+  .btn-gold { background: #c28e3a; color: #fff; }
+  .btn-gold:hover { background: #a8782b; transform: translateY(-1px); }
+  .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+  .btn-outline:hover { background: rgba(255,255,255,0.2); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: var(--navy-mid); }
+  .btn-ghost { background: #f1f5f9; color: var(--navy); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: #e2e8f0; }
+  .btn-sm { padding: 7px 14px; font-size: 0.85rem; border-radius: 6px; }
+
+  .cred-strip {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+  }
+  .cred-pill {
+    background: rgba(255,255,255,0.11);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #f8fafc; padding: 6px 13px; border-radius: 999px;
+    font-size: 0.83rem; font-weight: 600;
+  }
+
+  /* Impact Metrics Bar */
+  .metrics-bar { background: #fff; border-bottom: 1px solid var(--border); padding: 26px 24px; }
+  .metrics-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
+  }
+  .metric-box { border-left: 3px solid #c28e3a; padding-left: 14px; }
+  .metric-val { font-size: 1.45rem; font-weight: 800; color: var(--navy); }
+  .metric-lbl { font-size: 0.85rem; color: var(--muted); }
+
+  /* Main Sections */
+  .main { padding: 44px 24px 68px; }
+  .section-title { font-size: 1.55rem; color: var(--navy); font-weight: 800; margin-bottom: 6px; }
+  .section-sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 24px; }
+
+  /* Filter Pills */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .filter-btn {
+    padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border);
+    background: #fff; color: var(--muted); font-weight: 600; font-size: 0.86rem;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .filter-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* Case Study Grid */
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 24px; display: flex; flex-direction: column;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08); }
+  .tag {
+    display: inline-block; align-self: flex-start;
+    padding: 4px 10px; border-radius: 6px; font-size: 0.74rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px;
+  }
+  .tag-navy { background: var(--blue-soft); color: var(--blue); }
+  .tag-gold { background: var(--gold-soft); color: var(--gold); }
+  .tag-teal { background: var(--teal-soft); color: var(--teal); }
+  .card h3 { font-size: 1.18rem; color: var(--navy); font-weight: 800; margin-bottom: 6px; }
+  .card-org { font-size: 0.85rem; color: #64748b; font-weight: 600; margin-bottom: 12px; }
+  .card-desc { font-size: 0.93rem; color: var(--muted); margin-bottom: 16px; flex-grow: 1; }
+  .outcome-box {
+    background: #f8fafc; border: 1px solid var(--border); border-left: 3px solid var(--navy);
+    border-radius: 8px; padding: 10px 12px; font-size: 0.85rem; margin-bottom: 16px;
+  }
+  .outcome-box strong { color: var(--navy); }
+  .card-footer { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Interactive 90-Day Playbook */
+  .playbook-panel {
+    margin-top: 48px; background: #fff; border: 1px solid var(--border);
+    border-radius: 16px; padding: 30px; box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+  }
+  .tab-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 22px; }
+  .tab-btn {
+    padding: 10px 18px; border-radius: 8px; border: 1px solid var(--border);
+    background: #f8fafc; color: var(--navy); font-weight: 700; font-size: 0.9rem;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .playbook-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;
+  }
+  .playbook-item {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+  }
+  .playbook-item h4 { font-size: 0.98rem; color: var(--navy); margin-bottom: 6px; }
+  .playbook-item p { font-size: 0.88rem; color: var(--muted); }
+
+  /* Operating Principles */
+  .principles-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px; margin-top: 18px;
+  }
+  .principle-card {
+    background: #fff; border: 1px solid var(--border); border-top: 3px solid #c28e3a;
+    border-radius: 10px; padding: 18px;
+  }
+  .principle-card h4 { font-size: 0.98rem; color: var(--navy); margin-bottom: 6px; }
+  .principle-card p { font-size: 0.88rem; color: var(--muted); }
+
+  /* Tech Modernizer Callout */
+  .tech-callout {
+    margin-top: 44px;
+    background: linear-gradient(135deg, #0f233f 0%, #1e3a5f 100%);
+    color: #fff; border-radius: 14px; padding: 26px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 18px;
+  }
+  .tech-callout h3 { font-size: 1.2rem; margin-bottom: 4px; }
+  .tech-callout p { color: #cbd5e1; font-size: 0.92rem; max-width: 680px; }
+
+  /* Books */
+  .books-section {
+    margin-top: 44px; background: #fff; border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px;
+  }
+  .books-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px; margin-top: 16px;
+  }
+  .book-item {
+    background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--navy);
+    border-radius: 8px; padding: 12px 14px;
+  }
+  .book-item strong { display: block; color: var(--navy); font-size: 0.94rem; margin-bottom: 3px; }
+  .book-item span { font-size: 0.82rem; color: var(--muted); }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+    z-index: 1000; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 14px; max-width: 720px; width: 100%;
+    max-height: 86vh; overflow-y: auto; padding: 28px; position: relative;
+    box-shadow: 0 24px 48px rgba(0,0,0,0.25);
+  }
+  .modal-close {
+    position: absolute; top: 18px; right: 18px; background: #f1f5f9; border: none;
+    width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; cursor: pointer;
+    color: var(--navy); font-weight: 700;
+  }
+  .modal h3 { font-size: 1.35rem; color: var(--navy); margin-bottom: 4px; padding-right: 40px; }
+  .modal .m-sub { font-size: 0.88rem; color: #64748b; font-weight: 600; margin-bottom: 14px; }
+  .modal h4 { font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.05em; color: #b45309; margin: 16px 0 6px; }
+  .modal p, .modal li { font-size: 0.93rem; color: #334155; }
+  .modal ul { padding-left: 20px; }
+  .modal li { margin-bottom: 6px; }
+
+  footer {
+    text-align: center; padding: 28px 24px; color: var(--muted); font-size: 0.85rem;
+    border-top: 1px solid var(--border); background: #fff;
+  }
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; background: var(--navy); color: #fff;
+    padding: 10px 18px; border-radius: 8px; font-size: 0.88rem; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 2000;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 1.8rem; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-kicker">Executive Operations &bull; Chief of Staff &bull; Corporate Strategy &amp; Transformation</div>
+    <h1>Jeffrey A. Stanley, MBA</h1>
+    <div class="hero-sub">Turning Executive Strategy Into Disciplined Operating Cadence, Cost Efficiency &amp; Measurable Outcomes</div>
+    <p class="hero-desc">
+      15+ years serving CEOs, Boards, and Executive Leadership Teams across institutional capital markets,
+      venture-backed fintech, and mission-driven advisory—combining P&amp;L and vendor discipline, 90-day M&amp;A execution,
+      enterprise risk governance (COSO ERM), and practical modern analytics with U.S. Marine Corps leadership.
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-gold" onclick="copyEmail()">Copy Email: jeff@ludditelearning.com</button>
+      <a class="btn btn-outline" href="tel:+17207204597">Call: (720) 720-4597</a>
+      <a class="btn btn-outline" href="https://www.linkedin.com/in/jeffrey-a-stanley" target="_blank" rel="noopener">LinkedIn Profile</a>
+      <a class="btn btn-outline" href="#playbook">View First 90 Days Playbook &darr;</a>
+    </div>
+
+    <div class="cred-strip">
+      <span class="cred-pill">MBA &amp; BA in Finance</span>
+      <span class="cred-pill">COSO Enterprise Risk Management (ERM)</span>
+      <span class="cred-pill">U.S. Marine Corps Veteran (Sgt)</span>
+      <span class="cred-pill">Google Cloud Generative AI Leader</span>
+      <span class="cred-pill">Stanford Online AI in Healthcare</span>
+      <span class="cred-pill">Denver Metro, CO</span>
+    </div>
+  </div>
+</header>
+
+<section class="metrics-bar">
+  <div class="container">
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <div class="metric-val">Nearly 50% OpEx Cut</div>
+        <div class="metric-lbl">Overhauled distributed infrastructure &amp; enterprise service contracts (InspereX)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">90-Day Bank M&amp;A</div>
+        <div class="metric-lbl">Corporate, regulatory &amp; balance-sheet due diligence to final agreement (TabaPay)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">100% Audit Adherence</div>
+        <div class="metric-lbl">Executive, external legal &amp; banking review documentation standards</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">15+ Years Leadership</div>
+        <div class="metric-lbl">Brokerage President, Managing Director, Fixed Income SVP &amp; Principal PM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="main">
+  <div class="container">
+    <h2 class="section-title">Executive Track Record &amp; Operational Case Studies</h2>
+    <p class="section-sub">Click <strong>Read Executive Brief</strong> on any engagement to inspect the challenge, operating actions, and measurable business outcomes.</p>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterCards('all', this)">All Case Studies (5)</button>
+      <button class="filter-btn" onclick="filterCards('cost', this)">Cost &amp; Vendor Turnaround</button>
+      <button class="filter-btn" onclick="filterCards('ma', this)">M&amp;A &amp; Board Governance</button>
+      <button class="filter-btn" onclick="filterCards('ops', this)">Operating Cadence &amp; SOPs</button>
+      <button class="filter-btn" onclick="filterCards('analytics', this)">Risk, Analytics &amp; Controls</button>
+    </div>
+
+    <div class="grid" id="case-grid">
+      <!-- Case 1 -->
+      <article class="card" data-cat="cost ops">
+        <span class="tag tag-gold">Cost Transformation &amp; Process Design</span>
+        <h3>Enterprise OpEx Overhaul &amp; Digital SOP Standardization</h3>
+        <div class="card-org">InspereX &nbsp;|&nbsp; Managing Director (2020 – 2022)</div>
+        <p class="card-desc">
+          Restructured fragmented distributed operational infrastructure and legacy enterprise service contracts while
+          replacing manual documentation habits with standardized digital operating procedures and disciplined weekly
+          operational reviews across technology, operations, and commercial teams.
+        </p>
+        <div class="outcome-box">
+          <strong>Outcome:</strong> Reduced recurring operational expenses by nearly 50% while expanding throughput capacity and cutting delivery variance.
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-navy btn-sm" onclick="openModal('insperex')">Read Executive Brief</button>
+        </div>
+      </article>
+
+      <!-- Case 2 -->
+      <article class="card" data-cat="ma ops">
+        <span class="tag tag-navy">M&amp;A Due Diligence &amp; Regulatory Execution</span>
+        <h3>90-Day Commercial Bank Acquisition Execution</h3>
+        <div class="card-org">TabaPay &nbsp;|&nbsp; Principal Program Manager (2024 – 2025)</div>
+        <p class="card-desc">
+          Directed intensive corporate, regulatory, and balance-sheet due diligence across instant account-to-account and
+          card clearing rails—aligning executive leadership, external legal counsel, and banking partners under an
+          accelerated closing calendar.
+        </p>
+        <div class="outcome-box">
+          <strong>Outcome:</strong> Finalized commercial bank acquisition agreement in 90 days with 100% adherence to regulatory documentation standards.
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-navy btn-sm" onclick="openModal('tabapay')">Read Executive Brief</button>
+        </div>
+      </article>
+
+      <!-- Case 3 -->
+      <article class="card" data-cat="ops analytics">
+        <span class="tag tag-teal">High-Velocity Operations &amp; Playbooks</span>
+        <h3>Platform Integrity, Exception Controls &amp; Escalation Playbooks</h3>
+        <div class="card-org">Synapse Brokerage &nbsp;|&nbsp; President &amp; Head of Operations (2022 – 2024)</div>
+        <p class="card-desc">
+          Led operational infrastructure, platform integrity, and cross-functional stakeholder alignment across complex,
+          high-velocity transactional environments—pairing comprehensive Standard Operating Procedures (SOPs) and
+          escalation playbooks with automated anomaly detection.
+        </p>
+        <div class="outcome-box">
+          <strong>Outcome:</strong> Established clear operational accountability, automated partner data-integrity checks, and disciplined technical escalation paths.
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-navy btn-sm" onclick="openModal('synapse')">Read Executive Brief</button>
+        </div>
+      </article>
+
+      <!-- Case 4 -->
+      <article class="card" data-cat="analytics ma">
+        <span class="tag tag-navy">Enterprise Risk &amp; Capital Allocation</span>
+        <h3>Re-Engineering Legacy Risk Analytics Into a Live Platform</h3>
+        <div class="card-org">D.A. Davidson Fixed Income Capital Markets, Denver &nbsp;|&nbsp; SVP (2012 – 2020)</div>
+        <p class="card-desc">
+          Led enterprise risk architecture, quantitative modeling, and executive reporting systems across institutional
+          capital markets—removing dormant decision logic that created recurring operational drag and advising senior
+          leadership on capital allocation and project prioritization under strict constraints.
+        </p>
+        <div class="outcome-box">
+          <strong>Outcome:</strong> Replaced slow legacy risk workflows with a live automated platform supporting executive capital allocation decisions.
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-navy btn-sm" onclick="openModal('dad')">Read Executive Brief</button>
+        </div>
+      </article>
+
+      <!-- Case 5 -->
+      <article class="card" data-cat="cost analytics ops">
+        <span class="tag tag-gold">Modern Back-Office &amp; Nonprofit Scaling</span>
+        <h3>Practical Operational Controls, AP Recovery &amp; Advisory</h3>
+        <div class="card-org">Luddite Learning &nbsp;|&nbsp; Founder &amp; Principal Advisor (2024 – Present)</div>
+        <p class="card-desc">
+          Partner with business owners, operations leaders, and mission-driven teams to install KPI scorecards,
+          standardize SOPs, eliminate vendor invoice leakage via 3-way PO/Receipt/Invoice matching (recovering 2–5% of
+          spend), and deploy practical automation that teams can own independently.
+        </p>
+        <div class="outcome-box">
+          <strong>Outcome:</strong> Automated 50–80% of routine invoice matching, built multi-state equipment valuation/freight models, and authored <em>Nonprofit Growth Engine</em> &amp; <em>The AI-Powered SMB</em>.
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-navy btn-sm" onclick="openModal('luddite')">Read Executive Brief</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Interactive First 90 Days Playbook -->
+    <section class="playbook-panel" id="playbook">
+      <h2 class="section-title">How I Run My First 90 Days as an Operations Leader or Chief of Staff</h2>
+      <p class="section-sub" style="margin-bottom:8px;">Click through each phase to see the exact operating rhythm I use to earn trust, eliminate bottlenecks, and create executive visibility without adding bureaucracy.</p>
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="showPhase('p1', this)">Days 1 – 30: Listen, Audit &amp; Cadence</button>
+        <button class="tab-btn" onclick="showPhase('p2', this)">Days 31 – 60: Dashboards &amp; Bottlenecks</button>
+        <button class="tab-btn" onclick="showPhase('p3', this)">Days 61 – 90: Scale, Document &amp; Hand Off</button>
+      </div>
+      <div class="playbook-grid" id="playbook-content"></div>
+    </section>
+
+    <!-- Operating Principles -->
+    <section style="margin-top:44px;">
+      <h2 class="section-title">Core Leadership &amp; Operating Principles</h2>
+      <div class="principles-grid">
+        <div class="principle-card">
+          <h4>Clarity Without Adding a Bureaucratic Layer</h4>
+          <p>A great Chief of Staff or Operations Leader multiplies the CEO and functional executives through clear handoffs, agendas, and follow-through—never by stepping on ownership or creating extra approvals.</p>
+        </div>
+        <div class="principle-card">
+          <h4>Facts &amp; Metrics Over Anecdotes</h4>
+          <p>Separate facts, assumptions, and recommendations cleanly. Build simple leading/lagging dashboards so leadership sees slippage weeks early instead of after a quarter closes.</p>
+        </div>
+        <div class="principle-card">
+          <h4>Treat Company Cash Like Your Own</h4>
+          <p>Vendor sprawl, unmonitored renewals, and sloppy invoice reconciliation quietly bleed margin. Rigorous contract reviews and 3-way controls protect cash flow without hurting quality.</p>
+        </div>
+        <div class="principle-card">
+          <h4>Calm Discretion Under Pressure</h4>
+          <p>Grounded in U.S. Marine Corps leadership (M60A1 Tank Commander &amp; Recruiter) and regulated financial governance—candid upward, protective of confidences, and steady when priorities shift.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Optional Bridge to Technical AI Portfolio -->
+    <section class="tech-callout">
+      <div>
+        <h3>Looking for Hands-On Automation &amp; Applied AI Leverage Too?</h3>
+        <p>In addition to executive operations and strategy, I personally build practical automation, evaluation, and analytics tools (Python, SQL, Excel, Power BI, and governed AI workflows) so teams move faster without waiting in IT backlogs.</p>
+      </div>
+      <a class="btn btn-gold" href="https://info-j159.onrender.com" target="_blank" rel="noopener">View Technical AI Portfolio &rarr;</a>
+    </section>
+
+    <!-- Books -->
+    <section class="books-section">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h2 style="font-size:1.35rem; color:var(--navy); font-weight:800;">Featured Published Books (Amazon)</h2>
+          <p style="font-size:0.92rem; color:var(--muted); margin-top:4px;">Practical field manuals on leadership, enterprise risk, nonprofit operational scaling, and real-world business modernization.</p>
+        </div>
+        <a class="btn btn-navy btn-sm" href="https://www.amazon.com/stores/Jeffrey-Stanley/author/B0FCZBWFXX/allbooks" target="_blank" rel="noopener">View Full Amazon Author Catalog &rarr;</a>
+      </div>
+      <div class="books-grid">
+        <div class="book-item">
+          <strong>Shadow Metrics</strong>
+          <span>Commanding Risk in a Chaotic World</span>
+        </div>
+        <div class="book-item">
+          <strong>Nonprofit Growth Engine</strong>
+          <span>Using AI and Corporate Talent to Rapidly Scale Operations</span>
+        </div>
+        <div class="book-item">
+          <strong>The Boardroom and the Battlefield</strong>
+          <span>Leadership Lessons from Operations, Finance &amp; Military Service</span>
+        </div>
+        <div class="book-item">
+          <strong>The AI-Powered SMB</strong>
+          <span>A Practical Guide to Boosting Efficiency, Growth, and Innovation</span>
+        </div>
+        <div class="book-item">
+          <strong>The Algorithmic Scalpel</strong>
+          <span>AI and the Future of Medicine in Austere Environments</span>
+        </div>
+        <div class="book-item">
+          <strong>The One-Eyed King's Guide to Success</strong>
+          <span>Practical Strategy, Perspective &amp; Decision-Making Under Uncertainty</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <strong>Jeffrey A. Stanley, MBA</strong> &nbsp;&bull;&nbsp; Denver Metro (Parker), CO &nbsp;&bull;&nbsp;
+    (720) 720-4597 &nbsp;&bull;&nbsp; jeff@ludditelearning.com &nbsp;&bull;&nbsp;
+    Executive Operations, Chief of Staff &amp; Transformation
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="modal-backdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Email copied to clipboard!</div>
+
+<script>
+const CASES = {
+  insperex: {
+    title: "Enterprise OpEx Overhaul & Digital SOP Standardization",
+    sub: "InspereX  |  Managing Director – Operational Infrastructure & Process Design (2020 – 2022)",
+    challenge: "Fragmented manual documentation, legacy enterprise vendor contracts, and uneven cross-functional handoffs created recurring operational drag, elevated fixed expenses, and inconsistent delivery variance.",
+    actions: [
+      "Audited distributed operational infrastructure and renegotiated enterprise service contracts line by line.",
+      "Replaced ad-hoc manual documentation with standardized digital Standard Operating Procedures (SOPs) and disciplined weekly operational reviews.",
+      "Aligned cross-functional delivery teams across technology, operations, and commercial execution around shared weekly metrics."
+    ],
+    outcomes: [
+      "Reduced recurring operational expenses by nearly 50% while expanding overall throughput capacity.",
+      "Delivered measurable reductions in delivery variance and significantly improved reporting consistency."
+    ]
+  },
+  tabapay: {
+    title: "90-Day Commercial Bank Acquisition Due Diligence",
+    sub: "TabaPay  |  Principal Program Manager – Strategic Execution & Operations (2024 – 2025)",
+    challenge: "Executing a commercial bank acquisition required coordinating intensive corporate, regulatory, clearing-rail, and balance-sheet diligence across executive leadership, external legal counsel, and banking partners on a compressed 90-day timeline.",
+    actions: [
+      "Conducted intensive corporate, regulatory, and balance-sheet due diligence across instant account-to-account and card network clearing rails.",
+      "Evaluated partner clearing-rail compliance, clearing flows, and regulatory capital requirements.",
+      "Coordinated executive review packages across internal executives, external legal counsel, and banking partners with strict version and audit discipline."
+    ],
+    outcomes: [
+      "Successfully finalized the commercial bank acquisition agreement within 90 days.",
+      "Maintained 100% adherence to regulatory documentation standards across every review package."
+    ]
+  },
+  synapse: {
+    title: "High-Velocity Operational Infrastructure & Escalation Playbooks",
+    sub: "Synapse Brokerage  |  President & Head of Operations (2022 – 2024)",
+    challenge: "Operating inside a complex, high-velocity transactional environment required tight alignment across distributed engineering, operations, and external partner platforms where exceptions needed to be caught immediately.",
+    actions: [
+      "Directed operational infrastructure, platform integrity, and cross-functional stakeholder alignment.",
+      "Built automated Python exception-monitoring scripts and telemetry tools to catch operational anomalies and verify data integrity across partner platforms.",
+      "Authored comprehensive Standard Operating Procedures (SOPs) and technical escalation playbooks across distributed teams."
+    ],
+    outcomes: [
+      "Established repeatable exception visibility and standardized cross-team escalation protocols.",
+      "Strengthened platform data integrity and operational accountability across distributed stakeholders."
+    ]
+  },
+  dad: {
+    title: "Enterprise Risk Architecture & Live Automated Analytics",
+    sub: "D.A. Davidson Fixed Income Capital Markets, Denver  |  Senior Vice President (2012 – 2020)",
+    challenge: "Legacy risk analytics and dormant decision logic created recurring operational drag and slowed executive visibility into complex financial and capital-allocation trade-offs across institutional capital markets.",
+    actions: [
+      "Led enterprise risk architecture, building quantitative modeling tools and executive reporting systems.",
+      "Re-engineered legacy risk analytics into a live automated platform, systematically identifying and removing dormant decision logic.",
+      "Advised senior leadership on complex financial and operational trade-offs, capital allocation, and project prioritization under strict constraints."
+    ],
+    outcomes: [
+      "Delivered a live automated risk and executive reporting platform replacing manual legacy workflows.",
+      "Improved capital allocation clarity and long-term operational scalability across the Denver institutional practice."
+    ]
+  },
+  luddite: {
+    title: "Practical Operational Controls, AP Recovery & Nonprofit Scaling",
+    sub: "Luddite Learning  |  Founder & Principal Operations / Strategy Advisor (2024 – Present)",
+    challenge: "Mid-market businesses and nonprofits often bleed 2–5% of spend through manual invoice checking, fragmented spreadsheets, and under-resourced reporting—yet cannot afford six-figure enterprise ERP deployments.",
+    actions: [
+      "Advise executive and nonprofit leaders on operating cadences (OKRs / EOS Traction), SOP standardization, vendor discipline, and KPI scorecards.",
+      "Built a click-to-run 3-Way Purchase Order, Warehouse Receipt, and Vendor Invoice reconciliation tool with human-in-the-loop approval gates and immutable audit logs.",
+      "Authored practical field manuals including 'Nonprofit Growth Engine' and 'The AI-Powered SMB' to help teams modernize operations without losing human accountability."
+    ],
+    outcomes: [
+      "Auto-clears 50–80% of routine invoice volume while flagging price creep and unauthorized surcharges to recover 2–5% of spend.",
+      "Equipped non-technical teams with repeatable playbooks and dashboards they own and operate independently."
+    ]
+  }
+};
+
+const PHASES = {
+  p1: [
+    { h: "1. Stakeholder Listening Tour", p: "Meet 1-on-1 with the CEO, functional officers, and frontline leads to map stated goals against real day-to-day operational bottlenecks." },
+    { h: "2. Executive Cadence & Decision Log", p: "Standardize leadership meeting agendas (separating updates from real decisions) and launch a 24-hour Action & Commitment Register with single owners and dates." },
+    { h: "3. Baseline Audit (KPIs, Contracts & Risks)", p: "Review core financial/operational metrics, active vendor contracts, and cross-departmental handoffs to spot immediate leakage or slippage." }
+  ],
+  p2: [
+    { h: "1. One-Page Executive Dashboard", p: "Stand up a clean, low-friction KPI dashboard showing On-Track / At-Risk / Blocked initiatives so leadership spends time solving problems rather than hunting for status." },
+    { h: "2. Fix the Top 2–3 Friction Points", p: "Step directly into the messiest cross-functional handoffs—clarifying ownership, writing crisp digital SOPs, and removing dormant approval steps." },
+    { h: "3. Vendor & Cost Hygiene", p: "Audit recurring SaaS/vendor renewals and invoice controls to surface quick-win savings without disrupting team productivity." }
+  ],
+  p3: [
+    { h: "1. Quarterly Business Review (QBR) Rhythm", p: "Establish a repeatable quarterly planning and review cycle tying department commitments directly to financial capacity and strategic priorities." },
+    { h: "2. Practical Workflow Automation", p: "Automate repetitive reporting, reconciliation, or briefing prep with human-in-the-loop quality checks—retiring anything that does not deliver measurable hours saved." },
+    { h: "3. Clean Transition & Institutionalization", p: "Document playbooks and lessons learned, transition stabilized projects cleanly to permanent functional owners, and align with the CEO on the next quarter's priorities." }
+  ]
+};
+
+function openModal(id) {
+  const c = CASES[id];
+  document.getElementById('modal-body').innerHTML = `
+    <h3>${c.title}</h3>
+    <div class="m-sub">${c.sub}</div>
+    <h4>Operating Challenge</h4>
+    <p>${c.challenge}</p>
+    <h4>Key Executive Actions</h4>
+    <ul>${c.actions.map(a => `<li>${a}</li>`).join('')}</ul>
+    <h4>Verified Business Outcomes</h4>
+    <ul>${c.outcomes.map(o => `<li><strong>${o}</strong></li>`).join('')}</ul>
+  `;
+  document.getElementById('modal-backdrop').classList.add('open');
+}
+function closeModal() { document.getElementById('modal-backdrop').classList.remove('open'); }
+
+function filterCards(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#case-grid .card').forEach(card => {
+    const cats = card.dataset.cat.split(' ');
+    card.style.display = (cat === 'all' || cats.includes(cat)) ? 'flex' : 'none';
+  });
+}
+
+function showPhase(pid, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('playbook-content').innerHTML = PHASES[pid].map(item =>
+    `<div class="playbook-item"><h4>${item.h}</h4><p>${item.p}</p></div>`
+  ).join('');
+}
+
+function copyEmail() {
+  navigator.clipboard.writeText('jeff@ludditelearning.com').then(() => {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  });
+}
+
+showPhase('p1', document.querySelector('.tab-btn'));
+</script>
+</body>
+</html>
